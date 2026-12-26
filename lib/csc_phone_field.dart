@@ -1,5 +1,5 @@
-/// Phone number field for Flutter forms, with a country code picker, flags,
-/// formatting and validation for every country.
+/// International phone number input field for Flutter forms, with a country code
+/// picker, flags, formatting and validation for every country.
 ///
 /// Start with `CscPhoneField`. Use `CscPhoneNumber` to read, check and format
 /// numbers without a widget.

@@ -1,7 +1,7 @@
 name: csc_phone_field
 description: >-
-  Phone number field for Flutter forms with a country code picker, flags,
-  formatting and correct validation for every country. Takes the look of your
+  International phone number input field for Flutter forms. Country code picker
+  with flags, as-you-type formatter and libphonenumber validation. Matches your
   own text fields.
 version: 0.1.0
 homepage: https://github.com/altafc22/csc_phone_field
@@ -9,9 +9,9 @@ repository: https://github.com/altafc22/csc_phone_field
 issue_tracker: https://github.com/altafc22/csc_phone_field/issues
 topics:
   - phone-number
-  - form
+  - phone
   - country-code
-  - textfield
+  - form
   - validation
 screenshots:
   - description: Phone fields below text fields with the same look.

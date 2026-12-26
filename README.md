@@ -1,11 +1,11 @@
-# csc_phone_field: phone number field for Flutter
+# csc_phone_field: international phone number field for Flutter
 
 [![pub](https://img.shields.io/pub/v/csc_phone_field.svg)](https://pub.dev/packages/csc_phone_field)
 [![points](https://img.shields.io/pub/points/csc_phone_field)](https://pub.dev/packages/csc_phone_field/score)
 
-A phone number input for sign-up, login and checkout forms, with a country code
-picker. It is a real text field, so it looks like the other fields of your app,
-whatever their design.
+A phone number input for sign-up, login, OTP and checkout forms, with a country
+code picker, flags, formatting and validation. It is a real text form field, so
+it looks like the other fields of your app, whatever their design.
 
 | Your design | Country list | Two fields | Arabic, dark |
 | --- | --- | --- | --- |
@@ -43,7 +43,7 @@ CscPhoneField(
 )
 ```
 
-## In a form
+## Phone number validation in a form
 
 It validates, saves and resets with the other fields, also if nobody touched it.
 
@@ -76,7 +76,7 @@ CscPhoneField(
 padding, `isDense`, icons, helper text. If your app has an
 `InputDecorationTheme`, there is nothing to do.
 
-**The country button.**
+**The country code and flag.**
 
 ```dart
 CscPhoneField(
@@ -119,7 +119,7 @@ CscPhoneField(
 )
 ```
 
-**The list of countries.** It is a bottom sheet on phones and a dialog on wide
+**The country code picker.** It is a bottom sheet on phones and a dialog on wide
 windows. Both follow your theme.
 
 ```dart
@@ -140,7 +140,7 @@ Draw the rows with `itemBuilder`, or open a list of your own with
 
 ## Common questions
 
-**How do I fix the country?** Use `lockCountry: true`, or give only one in
+**How do I lock the country code?** Use `lockCountry: true`, or give only one in
 `countries`. The arrow goes away, and the button does nothing.
 
 **How do I change the field from code?** With a controller:
@@ -157,7 +157,7 @@ controller.clear();
 **The country comes from my server later.** Rebuild with the new
 `initialCountry`. The field takes it over if the user has not started yet.
 
-**How do I use it without the field?**
+**How do I parse, format or validate a phone number without the field?**
 
 ```dart
 final number = CscPhoneNumber.tryParse('+971 50 123 4567');

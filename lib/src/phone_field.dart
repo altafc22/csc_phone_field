@@ -126,7 +126,7 @@ typedef CscCountryChooser =
       CscPhoneCountry selected,
     );
 
-/// A form field for a phone number of any country.
+/// A form field for a phone number of any country, with a country code picker.
 ///
 /// It is a text field, so it looks like the other text fields of the app: it
 /// follows the app's [InputDecorationTheme], and takes the same [decoration].
