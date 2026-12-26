@@ -1,0 +1,15 @@
+.dart_tool/
+.github/
+.idea/
+*.iml
+build/
+coverage/
+pubspec.lock
+tool/
+test/fixtures/
+example/android/
+example/ios/
+example/linux/
+example/macos/
+example/web/
+example/windows/
