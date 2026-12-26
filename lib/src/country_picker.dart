@@ -421,26 +421,32 @@ class _CountryListState extends State<_CountryList> {
                         ),
                       ),
                     )
-                  : Scrollbar(
-                      controller: _scroll,
-                      child: ListView.builder(
+                  // Highlights and ripples are drawn on the nearest Material,
+                  // so it must end where the list does.
+                  : Material(
+                      type: MaterialType.transparency,
+                      clipBehavior: Clip.hardEdge,
+                      child: Scrollbar(
                         controller: _scroll,
-                        padding: EdgeInsets.only(
-                          bottom: 8 + MediaQuery.paddingOf(context).bottom,
+                        child: ListView.builder(
+                          controller: _scroll,
+                          padding: EdgeInsets.only(
+                            bottom: 8 + MediaQuery.paddingOf(context).bottom,
+                          ),
+                          itemCount: _shown.length,
+                          itemBuilder: (context, index) {
+                            final item = _item(theme, _shown[index]);
+                            final isBelowFavorites =
+                                identical(_shown, _all) &&
+                                _pinned > 0 &&
+                                index == _pinned;
+                            return isBelowFavorites
+                                ? Column(
+                                    children: [const Divider(height: 9), item],
+                                  )
+                                : item;
+                          },
                         ),
-                        itemCount: _shown.length,
-                        itemBuilder: (context, index) {
-                          final item = _item(theme, _shown[index]);
-                          final isBelowFavorites =
-                              identical(_shown, _all) &&
-                              _pinned > 0 &&
-                              index == _pinned;
-                          return isBelowFavorites
-                              ? Column(
-                                  children: [const Divider(height: 9), item],
-                                )
-                              : item;
-                        },
                       ),
                     ),
             ),

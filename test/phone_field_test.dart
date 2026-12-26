@@ -1,4 +1,5 @@
 import 'package:csc_phone_field/csc_phone_field.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -459,6 +460,57 @@ void main() {
         await tester.pumpAndSettle();
         expect(tester.takeException(), isNull);
         tester.view.viewInsets = FakeViewPadding.zero;
+        await tester.pumpAndSettle();
+      }
+    });
+
+    testWidgets('the highlight stays inside the list when it scrolls', (
+      tester,
+    ) async {
+      for (final mode in [
+        CscCountryPickerMode.dialog,
+        CscCountryPickerMode.bottomSheet,
+      ]) {
+        final screen = GlobalKey();
+        await tester.pumpWidget(
+          RepaintBoundary(
+            key: screen,
+            child: MaterialApp(
+              home: Scaffold(
+                body: CscPhoneField(
+                  key: UniqueKey(),
+                  initialCountry: 'AF',
+                  pickerStyle: CscCountryPickerStyle(mode: mode),
+                ),
+              ),
+            ),
+          ),
+        );
+        await tester.tap(find.text('+93'));
+        await tester.pumpAndSettle();
+        final search = tester.getRect(find.byType(TextField).last);
+        // Left of the search box, where only the background shows.
+        final spot = Offset(search.left - 8, search.center.dy);
+        Future<int> color() async {
+          final boundary =
+              screen.currentContext!.findRenderObject()!
+                  as RenderRepaintBoundary;
+          return (await tester.runAsync(() async {
+            final image = await boundary.toImage();
+            final bytes = (await image.toByteData())!;
+            final at = (spot.dy.round() * image.width + spot.dx.round()) * 4;
+            image.dispose();
+            return bytes.getUint32(at);
+          }))!;
+        }
+
+        final before = await color();
+        final list = tester.widget<ListView>(find.byType(ListView));
+        final top = tester.getTopLeft(find.byType(ListView)).dy;
+        list.controller!.jumpTo(top - search.center.dy + 24);
+        await tester.pumpAndSettle();
+        expect(await color(), before, reason: mode.name);
+        Navigator.of(tester.element(find.byType(ListView))).pop();
         await tester.pumpAndSettle();
       }
     });
